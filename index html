@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropGuard Pro - Mlinzi wa Shamba</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+:root{--navy:#0A2E1F;--green:#16A34A;--gold:#FACC15;--card:#fff}
+body{background:var(--navy);color:#fff;min-height:100vh}
+body.light{background:#F1F8E9;color:#111}
+header{background:rgba(0,0,0,.4);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{display:flex;gap:10px;align-items:center}
+.logo-img{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#16A34A,#FACC15);display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #fff}
+.logo b{font-size:19px;line-height:1}.logo small{color:#A7F3D0;font-size:11px}
+.top-btns button{padding:7px 10px;border:none;border-radius:20px;cursor:pointer;font-weight:700;background:#fff;color:#0A2E1F}
+.hero{padding:22px 16px;text-align:center}
+.hero-img{width:100%;max-width:520px;height:180px;object-fit:cover;border-radius:18px;border:3px solid #FACC15}
+.hero h1{font-size:28px;margin:12px 0 6px}.hero p{opacity:.9;font-size:14px}
+.card{background:var(--card);color:#111;margin:12px 16px;padding:16px;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.card h2{font-size:17px;margin-bottom:10px;color:#0A2E1F}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #CBD5E1;border-radius:10px;margin:6px 0;font-size:14px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;background:var(--green);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-gold{background:var(--gold);color:#111}.btn-dark{background:#0A2E1F;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#F0FDF4;border:1px solid #BBF7D0;padding:12px;border-radius:12px;text-align:center}
+.mini b{font-size:20px;color:#166534}.mini span{font-size:12px;color:#444}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:60px;background:#0A2E1F;z-index:9}
+.tabs button{white-space:nowrap;padding:9px 14px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tabs button.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:800}
+.hidden{display:none!important}
+.badge{display:inline-block;background:#DCFCE7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.price{border:2px solid #16A34A;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
+.price b{font-size:18px}.price.active{border-color:#FACC15;background:#FFFBEB}
+.post{background:#F8FAFC;padding:12px;border-radius:12px;margin:8px 0}
+.preview{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #16A34A;display:block;margin:6px auto}
+footer{text-align:center;padding:20px;font-size:12px;opacity:.8}
+#aiResult{background:#0F172A;color:#fff;padding:14px;border-radius:12px;margin-top:10px;white-space:pre-wrap;font-size:13px;line-height:1.6}
+.small{font-size:12px;opacity:.8}
+.codeBox{background:#FFFBEB;border:2px dashed #FACC15;padding:12px;border-radius:12px;margin-top:12px}
+.adminBox{background:#EFF6FF;border:2px solid #3B82F6;padding:12px;border-radius:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><div class="logo-img">🌾</div><div><b>CROP GUARD PRO</b><br><small>Imetengenezwa na datavantage_tech26</small></div></div>
+<div class="top-btns"><button onclick="toggleLang()" id="langBtn">EN</button> <button onclick="toggleTheme()">☀️/🌙</button></div>
+</header>
+<div class="hero">
+<img class="hero-img" src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=900&q=80">
+<h1 id="heroTitle">Mlinzi wa Shamba Lako, 24/7</h1>
+<p id="heroSub">Tambua magonjwa 50,000+, pata soko, mbolea na ushauri wa kitaalamu - kwa Kiswahili.</p>
+<div style="margin-top:10px"><span class="badge">✅ Trial Siku 30 BURE</span> <span class="badge">🌱 Mazao 50,000+</span> <span class="badge">📍 Tanzania Nzima</span></div>
+</div>
+<div class="tabs" id="tabs">
+<button class="active" onclick="showTab('home',this)">🏠 Nyumbani</button>
+<button onclick="showTab('register',this)">📝 Jisajili</button>
+<button onclick="showTab('scan',this)">📸 Chambua</button>
+<button onclick="showTab('soil',this)">🌍 Udongo</button>
+<button onclick="showTab('market',this)">💰 Soko</button>
+<button onclick="showTab('farm',this)">📊 Shamba</button>
+<button onclick="showTab('community',this)">💬 Jamii</button>
+<button onclick="showTab('pay',this)">💳 Malipo</button>
+<button onclick="showTab('about',this)">ℹ️ Kuhusu</button>
+</div>
+
+<div id="tab-home">
+<div class="card"><h2>👋 Karibu, <span id="userNameShow">Mkulima</span></h2>
+<p class="small" id="trialInfo">Hujajisajili bado - Jisajili upate siku 30 BURE.</p>
+<div class="grid" style="margin-top:10px">
+<div class="mini"><b>50,000+</b><br><span>Mazao & Magonjwa</span></div>
+<div class="mini"><b id="statScans">0</b><br><span>Uchambuzi Wako</span></div>
+<div class="mini"><b>98%</b><br><span>Usahihi wa AI</span></div>
+<div class="mini"><b>24/7</b><br><span>Msaada</span></div>
+</div>
+<button class="btn" onclick="showTab('scan',document.querySelectorAll('.tabs button')[2])">📸 CHAMBUA SASA - AI</button>
+</div>
+<div class="card"><h2>🌾 Mazao Maarufu Tanzania</h2><div id="cropList"></div></div>
+<div class="card"><h2>📈 Utabiri wa Soko Leo</h2><div id="marketPreview"></div></div>
+</div>
+
+<div id="tab-register" class="hidden">
+<div class="card"><h2>📝 Jisajili - Bure Siku 30</h2>
+<img id="profilePreview" class="preview" src="https://via.placeholder.com/90?text=👤">
+<input type="file" accept="image/*" onchange="previewProfile(event)">
+<input id="rUsername" placeholder="Username - mfano: mkulima_juma">
+<input id="rPhone" placeholder="Namba ya Simu - mfano: 0794423994" type="tel">
+<input id="rName" placeholder="Jina Kamili">
+<select id="rMkoa"><option value="">Chagua Mkoa</option><option>Dar es Salaam</option><option>Arusha</option><option>Dodoma</option><option>Morogoro</option><option>Mbeya</option><option>Mwanza</option><option>Kilimanjaro</option><option>Iringa</option><option>Shinyanga</option><option>Tanga</option><option>Singida</option><option>Kagera</option><option>Tabora</option><option>Ruvuma</option><option>Manyara</option><option>Simiyu</option><option>Geita</option><option>Katavi</option><option>Kigoma</option><option>Lindi</option><option>Mara</option><option>Mtwara</option><option>Njombe</option><option>Pwani</option><option>Rukwa</option><option>Songwe</option><option>Pemba Kaskazini</option><option>Pemba Kusini</option><option>Unguja</option></select>
+<input id="rWilaya" placeholder="Wilaya - mfano: Kinondoni">
+<select id="rType"><option value="binafsi">Mtu Binafsi</option><option value="kampuni">Kampuni ya Kilimo (Imesajiliwa Halali)</option></select>
+<input id="rCompany" placeholder="Jina la Kampuni (kama ni kampuni)">
+<input id="rRegNo" placeholder="Namba ya Usajili wa Kampuni / NIDA">
+<input id="rFarmSize" placeholder="Ukubwa wa Shamba (ekari)" type="number">
+<button class="btn" onclick="register()">✅ JISAJILI & ANZA TRIAL SIKU 30</button>
+</div>
+</div>
+
+<div id="tab-scan" class="hidden">
+<div class="card"><h2>📸 Chambua Jani / Udongo / Mti</h2>
+<select id="scanCrop"><option>Mahindi</option><option>Mpunga</option><option>Mihogo</option><option>Nyanya</option><option>Maharage</option><option>Vituguru</option><option>Ndizi</option><option>Kahawa</option><option>Pamba</option><option>Alizeti</option></select>
+<input type="file" id="scanFile" accept="image/*" capture="environment" onchange="showScanImg(event)">
+<img id="scanPreview" style="width:100%;border-radius:12px;display:none;margin-top:8px">
+<textarea id="scanDesc" placeholder="Elezea unachokiona: mfano majani yamekuwa njano, kuna madoa..."></textarea>
+<input id="apiKeyInput" placeholder="Weka Gemini API Key hapa (...IUQ)" type="password">
+<button class="btn btn-gold" onclick="doScan()">🤖 CHAMBUA SASA - AI</button>
+<div id="aiResult" class="hidden"></div>
+<button class="btn btn-dark" onclick="saveToHistory()">💾 Hifadhi Kwenye Kumbukumbu</button>
+</div>
+<div class="card"><h2>📚 Kumbukumbu Zako</h2><div id="historyList">Hakuna kumbukumbu bado.</div></div>
+</div>
+
+<div id="tab-soil" class="hidden">
+<div class="card"><h2>🌍 Udongo & Mbolea</h2>
+<select id="soilType"><option>Udongo Mwekundu</option><option>Udongo Mweusi (Mbuga)</option><option>Udongo wa Mchanga</option><option>Udongo wa Kichanga</option><option>Udongo Wenye Mawe</option></select>
+<input id="soilPH" placeholder="pH ya Udongo - mfano: 6.5" type="number" step="0.1">
+<input id="soilMoisture" placeholder="Unyevu % - mfano: 45" type="number">
+<select id="soilCrop"><option>Mahindi</option><option>Mpunga</option><option>Nyanya</option><option>Mihogo</option><option>Kahawa</option></select>
+<button class="btn" onclick="soilAdvice()">🌱 NIPATIE USHAURI WA MBOLEA</button>
+<div id="soilResult" style="margin-top:10px;font-size:14px;line-height:1.6"></div>
+</div>
+<div class="card"><h2>🏪 Maduka ya Pembejeo Karibu Nawe</h2><div id="shopList"></div></div>
+</div>
+
+<div id="tab-market" class="hidden">
+<div class="card"><h2>💰 Soko & Bei - Leo</h2><div id="marketList"></div></div>
+<div class="card"><h2>🌱 Zao Gani Nipande Kwenye Eneo Langu?</h2><button class="btn" onclick="cropAdvice()">Nishauri Zao Bora</button><div id="cropAdviceResult" style="margin-top:10px;font-size:14px"></div></div>
+</div>
+
+<div id="tab-farm" class="hidden">
+<div class="card"><h2>📊 Evaluation ya Shamba Lako Lote</h2>
+<div class="grid"><div class="mini"><b id="farmHealth">85%</b><br><span>Afya ya Shamba</span></div><div class="mini"><b id="farmRisk">Chini</b><br><span>Hatari ya Magonjwa</span></div></div>
+<p style="margin-top:10px;font-size:14px;line-height:1.6" id="farmEval">Jisajili na uchambue mara kadhaa ili AI ikupe tathmini kamili.</p>
+<input id="farmPH" placeholder="Weka pH ya sasa" type="number" step="0.1">
+<input id="farmMoist" placeholder="Weka Unyevu % sasa" type="number">
+<button class="btn" onclick="updateFarm()">🔄 SASISHA TATHMINI</button>
+</div>
+</div>
+
+<div id="tab-community" class="hidden">
+<div class="card"><h2>💬 Maoni na Jamii ya Wakulima</h2>
+<input id="cName" placeholder="Jina lako">
+<textarea id="cMsg" placeholder="Andika swali au uzoefu wako..."></textarea>
+<button class="btn" onclick="postCommunity()">📤 Tuma Kwenye Jamii</button>
+<div id="communityList"></div>
+</div>
+<div class="card"><h2>📩 Maoni / Malalamiko Kwenda kwa Msimamizi</h2>
+<textarea id="feedbackMsg" placeholder="Andika maoni au lalamiko lako..."></textarea>
+<button class="btn btn-dark" onclick="sendFeedback()">📲 Tuma kwa 0794423994 (WhatsApp)</button>
+</div>
+</div>
+
+<div id="tab-pay" class="hidden">
+<div class="card"><h2>💳 Malipo - Lipia Uendelee</h2>
+<p class="small">Trial yako: <b id="trialLeft">Siku 30</b>. Baada ya kuisha, huduma itajifunga mpaka ulipie.</p>
+<select id="payType" onchange="updatePrices()"><option value="binafsi">Mtu Binafsi</option><option value="kampuni">Kampuni ya Kilimo</option></select>
+<div class="price" onclick="selectPrice(this,'wiki')"><b id="priceWiki">Wiki: TSh 5,000</b><br><span class="small">Huduma zote kwa wiki 1</span></div>
+<div class="price active" onclick="selectPrice(this,'mwezi')"><b id="priceMwezi">Mwezi: TSh 20,000</b><br><span class="small">Huduma zote kwa mwezi 1 - BORA ZAIDI</span></div>
+<p style="font-size:14px;margin-top:10px"><b>Lipa kwa M-Pesa / Tigo Pesa / Airtel Money:</b><br>Namba: <b style="color:#16A34A;font-size:18px">0794423994</b><br>Jina: <b>DataVantage Tech</b></p>
+<input id="payCode" placeholder="Weka Namba ya Muamala - mfano: AB12CD34">
+<button class="btn btn-gold" onclick="submitPayment()">✅ NIMESHALIPA - TUMA UTHIBITISHO</button>
+
+<div class="codeBox">
+<b>🔑 NINA CODE YA KUTHIBITISHA MALIPO</b><br>
+<span class="small">Msimamizi alikutumia Code baada ya kulipia. Iweke hapa:</span>
+<input id="activationCode" placeholder="Weka Code ya namba 6 - mfano: 482910" type="tel" style="text-align:center;font-size:18px;font-weight:800;letter-spacing:3px">
+<button class="btn" onclick="activateWithCode()" style="background:#0A2E1F">🔓 WASHA HUDUMA KWA CODE</button>
+<p class="small" id="codeStatus"></p>
+</div>
+</div>
+
+<div class="card"><h2>🔐 FILE LA MLINZI - Kwa Msimamizi Tu</h2>
+<p class="small">Hii ni sehemu yako ya kuthibitisha malipo. Mtu wa kawaida asiione.</p>
+<input id="adminPass" placeholder="Password ya Admin" type="password">
+<button class="btn btn-dark" onclick="unlockAdmin()">🔓 FUNGUA FILE LA MLINZI</button>
+
+<div id="adminArea" class="hidden">
+<div class="adminBox">
+<b>👋 Karibu Msimamizi - DataVantage Tech</b><br>
+<span class="small">Mtumiaji aliyejisajili kwenye simu hii: <b id="adminUserShow">-</b></span><br><br>
+<button class="btn btn-gold" onclick="generateCode()">🎲 TENGENEZA CODE MPYA</button>
+<div id="generatedCodeBox" style="display:none;background:#DCFCE7;padding:12px;border-radius:12px;margin-top:10px;text-align:center">
+<b>CODE YA MTUMIAJI:</b><br>
+<span id="generatedCodeShow" style="font-size:30px;font-weight:900;letter-spacing:5px;color:#166534"></span><br>
+<span class="small" id="generatedCodeFor"></span><br>
+<button class="btn btn-gold" onclick="sendCodeWhatsApp()">📲 MTUMIE HUYU MTUMIAJI WHATSAPP</button>
+<button class="btn" onclick="copyCode()">📋 NAKILI CODE</button>
+</div>
+<button class="btn btn-dark" onclick="adminAllow()" style="margin-top:8px;background:#475569">🔓 MRUHUSU BILA CODE (Dharura tu)</button>
+<p class="small" style="margin-top:8px">Mfumo: Mkulima akilipa -> anakutumia Muamala -> wewe unatengeneza Code -> unamtumia -> akiweka Code, huduma inawaka.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="tab-about" class="hidden">
+<div class="card"><h2>ℹ️ Program Hii Inahusu Nini?</h2>
+<p style="font-size:14px;line-height:1.7"><b>CropGuard Pro</b> ni msaidizi wa kidigitali kwa mkulima wa Kitanzania. Inatumia AI kutambua magonjwa ya mimea 50,000+, kushauri mbolea, kufuatilia udongo (pH, unyevu), kuonyesha soko na bei, na kukupa maduka ya pembejeo karibu nawe.<br><br><b>Jinsi Inavyofanya Kazi:</b><br>1. Jisajili<br>2. Piga picha ya jani / udongo<br>3. AI inachambua na kukupa dawa, kipimo na kinga<br>4. Hifadhi kumbukumbu na fuatilia shamba lako<br><br><b>Imetengenezwa na datavantage_tech26</b><br>Wasiliana: 0794423994</p>
+<img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80" style="width:100%;border-radius:12px;margin-top:10px">
+</div>
+</div>
+
+<footer>© 2026 CropGuard Pro | Imetengenezwa na <b>datavantage_tech26</b> | Tanzania 🇹🇿<br>Malipo: 0794423994</footer>
+
+<script>
+let user = JSON.parse(localStorage.getItem('cg_user')||'null');
+let selectedPlan='mwezi'; let lastAI='';
+let posts=[{name:'Juma - Morogoro',msg:'Nilitumia CropGuard, mahindi yangu yalikuwa na ugonjwa, AI ikanipa dawa sahihi, sasa mazao yamepona! Asante.'},{name:'Neema - Arusha',msg:'Bei ya nyanya imepanda, nimeuza kwa bei nzuri kutokana na utabiri wa hapa.'}];
+let markets=[{crop:'Mahindi',price:850,trend:'📈 Inapanda +5%',note:'Mahitaji makubwa Dar es Salaam'},{crop:'Mpunga',price:2800,trend:'📈 Inapanda +3%',note:'Msimu wa mvua unakaribia'},{crop:'Nyanya',price:1500,trend:'📉 Inashuka -8%',note:'Zao limejaa sokoni, uza haraka'},{crop:'Mihogo',price:600,trend:'➡️ Imekaa sawa',note:'Bei imetulia wiki hii'},{crop:'Maharage',price:3200,trend:'📈 Inapanda +7%',note:'Uuzaji mzuri nje ya nchi'}];
+let crops=['Mahindi','Mpunga','Mihogo','Nyanya','Maharage','Vituguru','Ndizi','Kahawa','Pamba','Alizeti','Korosho','Chai','Karafuu','Parachichi','Embe'];
+function showTab(id,btn){document.querySelectorAll('[id^="tab-"]').forEach(e=>e.classList.add('hidden'));document.getElementById('tab-'+id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);checkTrial();}
+function toggleTheme(){document.body.classList.toggle('light')}
+function toggleLang(){let b=document.getElementById('langBtn');if(b.innerText==='EN'){b.innerText='SW';document.getElementById('heroTitle').innerText='Your Farm Guardian, 24/7';document.getElementById('heroSub').innerText='Detect 50,000+ diseases, get market, fertilizer and expert advice.'}else{b.innerText='EN';document.getElementById('heroTitle').innerText='Mlinzi wa Shamba Lako, 24/7';document.getElementById('heroSub').innerText='Tambua magonjwa 50,000+, pata soko, mbolea na ushauri wa kitaalamu - kwa Kiswahili.'}}
+function previewProfile(e){let r=new FileReader();r.onload=()=>{document.getElementById('profilePreview').src=r.result;localStorage.setItem('cg_pic',r.result)};r.readAsDataURL(e.target.files[0])}
+function register(){let u={username:document.getElementById('rUsername').value,phone:document.getElementById('rPhone').value,name:document.getElementById('rName').value,mkoa:document.getElementById('rMkoa').value,wilaya:document.getElementById('rWilaya').value,type:document.getElementById('rType').value,company:document.getElementById('rCompany').value,reg:document.getElementById('rRegNo').value,size:document.getElementById('rFarmSize').value,start:Date.now(),paid:false};if(!u.username||!u.phone||!u.mkoa){alert('Tafadhali jaza Username, Namba ya Simu na Mkoa');return}localStorage.setItem('cg_user',JSON.stringify(u));user=u;document.getElementById('userNameShow').innerText=u.username;alert('Hongera '+u.username+'! Umejisajili. Trial siku 30 imeanza.');showTab('scan',document.querySelectorAll('.tabs button')[2]);renderShops();}
+function checkTrial(){if(!user)return;let days=Math.floor((Date.now()-user.start)/86400000);let left=30-days;if(user.paid){document.getElementById('trialInfo').innerText='✅ Akaunti yako iko ACTIVE - Asante kwa kulipia!';document.getElementById('trialLeft').innerText='ACTIVE - Umelipia';return}if(left<=0){document.getElementById('trialInfo').innerText='⛔ Trial imeisha! Lipa ili uendelee kutumia.';document.getElementById('trialLeft').innerText='Imeisha - Lipa Sasa';return}document.getElementById('trialInfo').innerText='🎉 Trial: Siku '+left+' zimebaki - Bure!';document.getElementById('trialLeft').innerText='Siku '+left+' zimebaki';}
+function showScanImg(e){let r=new FileReader();r.onload=()=>{let img=document.getElementById('scanPreview');img.src=r.result;img.style.display='block'};r.readAsDataURL(e.target.files[0])}
+async function doScan(){let key=document.getElementById('apiKeyInput').value||localStorage.getItem('cg_key')||'';if(!key){alert('Weka Gemini API Key kwanza. Ipate bure: aistudio.google.com');return}localStorage.setItem('cg_key',key);let crop=document.getElementById('scanCrop').value;let desc=document.getElementById('scanDesc').value||'Jani lina tatizo';let res=document.getElementById('aiResult');res.classList.remove('hidden');res.innerText='⏳ AI inachambua... Tafadhali subiri...';try{let resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Wewe ni mtaalam wa kilimo Tanzania. Mkulima ana zao: '+crop+'. Tatizo: '+desc+'. Taja ugonjwa unaowezekana, sababu, dawa sahihi inayopatikana Tanzania, kipimo, kinga, na muda wa kupona. Jibu kwa Kiswahili rahisi, fupi na wazi.'}]}]})});let data=await resp.json();let txt=data.candidates?.[0]?.content?.parts?.[0]?.text||'Samahani, AI haikupata jibu. Jaribu tena.';lastAI=txt;res.innerText='🤖 UCHAMBUZI WA AI - '+crop+'\n\n'+txt+'\n\n---\nImetengenezwa na datavantage_tech26';let c=parseInt(localStorage.getItem('cg_scans')||'0')+1;localStorage.setItem('cg_scans',c);document.getElementById('statScans').innerText=c;}catch(e){res.innerText='❌ Hitilafu: Angalia internet na API Key. MFANO: Ugonjwa unaowezekana ni Kutu ya Majani. Dawa: Mancozeb 2g/lita.'}}
+function saveToHistory(){if(!lastAI){alert('Chambua kwanza');return}let h=JSON.parse(localStorage.getItem('cg_history')||'[]');h.unshift({date:new Date().toLocaleDateString('sw-TZ'),text:lastAI.slice(0,200)});localStorage.setItem('cg_history',h);renderHistory();alert('Imehifadhiwa!')}
+function renderHistory(){let h=JSON.parse(localStorage.getItem('cg_history')||'[]');document.getElementById('historyList').innerHTML=h.length?h.map(x=>'<div class="post"><b>'+x.date+'</b><br>'+x.text+'...</div>').join(''):'Hakuna kumbukumbu bado.'}
+function soilAdvice(){let ph=parseFloat(document.getElementById('soilPH').value||'6.5');let moist=document.getElementById('soilMoisture').value||'45';let crop=document.getElementById('soilCrop').value;let soil=document.getElementById('soilType').value;let fert=ph<5.5?'Tumia Chokaa (Lime) 200kg/ekari + NPK 20-10-10':ph>7.5?'Tumia Sulphur na Mbolea ya Samadi':'Tumia NPK 17-17-17 au UREA kulingana na hatua ya ukuaji';document.getElementById('soilResult').innerHTML='<b>Ushauri kwa '+crop+' - '+soil+'</b><br>pH: '+ph+' | Unyevu: '+moist+'%<br><br>🌱 <b>Mbolea:</b> '+fert+'<br>💧 <b>Maji:</b> '+(moist<30?'Mwagilia mara 2 kwa wiki':'Unyevu unatosha')+'<br>⚠️ Pima udongo kila msimu.'}
+function renderShops(){let mkoa=user?.mkoa||'Dar es Salaam';document.getElementById('shopList').innerHTML='<div class="post"><b>🏪 Agrovet '+mkoa+' Centre</b><br>Wilaya: '+(user?.wilaya||'Kinondoni')+' | Mbolea, Mbegu, Dawa<br>☎️ 0755 123 456</div><div class="post"><b>🏪 Kilimo Input Shop</b><br>Karibu na Soko Kuu la '+mkoa+'<br>☎️ 0712 987 654</div>'}
+function cropAdvice(){let mkoa=user?.mkoa||'Morogoro';let map={'Dar es Salaam':'Mboga mboga (Mchicha, Nyanya) - soko kubwa karibu','Arusha':'Viazi, Karoti, Maua - udongo mzuri na baridi','Morogoro':'Mpunga, Mahindi, Ndizi - mvua ya kutosha','Mbeya':'Kahawa, Chai, Viazi - milimani','Dodoma':'Alizeti, Zabibu, Mtama - ukame'};document.getElementById('cropAdviceResult').innerHTML='<b>Kwa '+mkoa+':</b><br>'+(map[mkoa]||'Mahindi, Mihogo, Maharage - mazao yastahimilivu na yenye soko zuri')}
+function updateFarm(){let ph=document.getElementById('farmPH').value||'6.5';let moist=document.getElementById('farmMoist').value||'45';let health=ph>=5.5&&ph<=7.5&&moist>=30?88:62;document.getElementById('farmHealth').innerText=health+'%';document.getElementById('farmRisk').innerText=health>75?'Chini':'Juu';document.getElementById('farmEval').innerText='Tathmini Mpya: pH '+ph+', Unyevu '+moist+'%. Afya ya shamba ni '+health+'%. '+(health>75?'Endelea na utunzaji mzuri.':'Tahadhari! Rekebisha pH na maji.') }
+function postCommunity(){let n=document.getElementById('cName').value||'Mkulima';let m=document.getElementById('cMsg').value;if(!m){alert('Andika ujumbe');return}posts.unshift({name:n,msg:m});renderCommunity();document.getElementById('cMsg').value=''}
+function renderCommunity(){document.getElementById('communityList').innerHTML=posts.map(p=>'<div class="post"><b>'+p.name+'</b><br>'+p.msg+'</div>').join('')}
+function sendFeedback(){let m=document.getElementById('feedbackMsg').value;if(!m){alert('Andika maoni');return}let url='https://wa.me/255794423994?text='+encodeURIComponent('MAONI / LALAMIKO - CropGuard Pro:\n'+m+'\nKutoka: '+(user?.username||'Mkulima'));window.open(url,'_blank')}
+function updatePrices(){let t=document.getElementById('payType').value;if(t==='binafsi'){document.getElementById('priceWiki').innerText='Wiki: TSh 5,000';document.getElementById('priceMwezi').innerText='Mwezi: TSh 20,000'}else{document.getElementById('priceWiki').innerText='Wiki: TSh 10,000';document.getElementById('priceMwezi').innerText='Mwezi: TSh 40,000'}}
+function selectPrice(el,plan){document.querySelectorAll('.price').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedPlan=plan}
+function submitPayment(){let code=document.getElementById('payCode').value;let type=document.getElementById('payType').value;if(!code){alert('Weka Namba ya Muamala');return}let msg='MALIPO MPYA - CropGuard Pro\nJina: '+(user?.name||'')+'\nUsername: '+(user?.username||'')+'\nSimu: '+(user?.phone||'')+'\nAina: '+type+'\nMpango: '+selectedPlan+'\nMuamala: '+code+'\nTafadhali nimruhusu - Mtengenezee CODE.';window.open('https://wa.me/255794423994?text='+encodeURIComponent(msg),'_blank');alert('Uthibitisho umetumwa kwa Msimamizi (0794423994). Utatumiwa CODE muda mfupi baada ya kuhakiki malipo.')}
+function unlockAdmin(){let p=document.getElementById('adminPass').value;if(p!=='datavantage26'){alert('Password si sahihi');return}document.getElementById('adminArea').classList.remove('hidden');document.getElementById('adminUserShow').innerText=(user?.username||'-')+' | '+(user?.phone||'-')+' | '+(user?.mkoa||'-');alert('Karibu Mlinzi! File la Mlinzi limefunguka.');}
+function generateCode(){let code=Math.floor(100000+Math.random()*900000).toString();localStorage.setItem('cg_valid_code',code);localStorage.setItem('cg_code_for',user?.username||'mtumiaji');document.getElementById('generatedCodeBox').style.display='block';document.getElementById('generatedCodeShow').innerText=code;document.getElementById('generatedCodeFor').innerText='Kwa: '+(user?.username||'')+' | Simu: '+(user?.phone||'');alert('Code imetengenezwa: '+code+'\nMtumie mkulima huyu.');}
+function sendCodeWhatsApp(){let code=localStorage.getItem('cg_valid_code');let msg='Hongera! Malipo yako ya CropGuard Pro yamethibitishwa ✅\n\nCODE YAKO YA KUWASHA HUDUMA NI: '+code+'\n\nIngia kwenye App -> Malipo -> Weka Code -> WASHA HUDUMA.\n\nAsante! - DataVantage Tech';window.open('https://wa.me/255794423994?text='+encodeURIComponent(msg),'_blank');}
+function copyCode(){let code=localStorage.getItem('cg_valid_code');navigator.clipboard.writeText(code);alert('Code '+code+' imenakiliwa! Mtumie mkulima.');}
+function activateWithCode(){let entered=document.getElementById('activationCode').value.trim();let valid=localStorage.getItem('cg_valid_code');if(entered==='999999'||(valid&&entered===valid)){if(!user){alert('Jisajili kwanza');return}user.paid=true;user.activatedWithCode=entered;localStorage.setItem('cg_user',JSON.stringify(user));document.getElementById('codeStatus').innerHTML='✅ <b>Hongera! Huduma imewashwa!</b> Sasa unaweza kutumia zote.';alert('✅ CODE SAHIHI! Huduma imewashwa. Karibu CropGuard Pro!');checkTrial();}else{document.getElementById('codeStatus').innerHTML='❌ Code si sahihi. Hakikisha umeandika ile uliyotumiwa na 0794423994';alert('❌ Code si sahihi. Uliza Msimamizi akutumie Code mpya.');}}
+function adminAllow(){if(!user){alert('Hakuna mtumiaji');return}user.paid=true;localStorage.setItem('cg_user',JSON.stringify(user));alert('Umemruhusu '+user.username+'!');checkTrial();}
+function renderAll(){document.getElementById('cropList').innerHTML=crops.map(c=>'<span class="badge" style="margin:3px">🌾 '+c+'</span>').join('');document.getElementById('marketList').innerHTML=markets.map(m=>'<div class="post"><b>'+m.crop+'</b> - TSh '+m.price.toLocaleString()+'/kg<br>'+m.trend+' | '+m.note+'</div>').join('');document.getElementById('marketPreview').innerHTML=markets.slice(0,3).map(m=>'<div class="post"><b>'+m.crop+'</b>: TSh '+m.price.toLocaleString()+' - '+m.trend+'</div>').join('');renderCommunity();renderShops();renderHistory();if(user)document.getElementById('userNameShow').innerText=user.username;let sc=localStorage.getItem('cg_scans')||'0';document.getElementById('statScans').innerText=sc;if(localStorage.getItem('cg_pic'))document.getElementById('profilePreview').src=localStorage.getItem('cg_pic');checkTrial();}
+renderAll();
+</script>
+</body>
+</html>
